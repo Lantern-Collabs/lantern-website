@@ -236,4 +236,20 @@
   }, true);
 
   window.lanternOpenTalk = open;
+
+  // Arriving on a #talk-to-agent URL (e.g. the QR code on our printed
+  // material) opens the panel once the page bundle has finished unpacking;
+  // the call itself still starts only when the visitor taps "Start call".
+  if (location.hash === '#talk-to-agent') {
+    var tries = 0;
+    var waitForPage = setInterval(function () {
+      tries += 1;
+      var unpacked = document.body && !document.getElementById('__bundler_loading');
+      if (!unpacked && tries < 50) return;
+      clearInterval(waitForPage);
+      ensureButton();
+      open();
+      history.replaceState(null, '', location.pathname + location.search);
+    }, 200);
+  }
 })();
