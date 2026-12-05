@@ -45,7 +45,7 @@
       '<div class="lcc-inner">' +
       '<button type="button" class="lcc-close" aria-label="Close">×</button>' +
       '<h2 id="lcc-title">Book a call</h2>' +
-      '<p class="lcc-sub lcc-intro">Tell us a little about your business. We’ll get back to you to set up a 20-minute call.</p>' +
+      '<p class="lcc-sub lcc-intro">Tell us a little about your business. We’ll get back to you to set up a 15-minute call.</p>' +
       '<form name="' + FORM_NAME + '" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>' +
       '<input type="hidden" name="form-name" value="' + FORM_NAME + '">' +
       '<label class="lcc-hp" aria-hidden="true">Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>' +
