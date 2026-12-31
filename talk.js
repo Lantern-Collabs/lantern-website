@@ -168,7 +168,19 @@
     }).then(function (body) {
       if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
       device = new window.Twilio.Device(body.token, { closeProtection: true, logLevel: 'error' });
-      return device.connect({ params: { agent: AGENT } }).then(function (c) {
+      var d = device;
+      // Without this listener the SDK throws device errors as uncaught. Once a
+      // call is live, a device error (e.g. an expired token) doesn't end it: if
+      // the call itself fails, its own 'error' or 'disconnect' handler runs.
+      d.on('error', function (e) {
+        if (window.console) console.warn('[talk] device error', e && e.code, e && e.message);
+        if (d !== device || timer) return;
+        cleanup();
+        setState('error', ERRORS.other);
+      });
+      return d.connect({ params: { agent: AGENT } }).then(function (c) {
+        // Ended or failed while still connecting.
+        if (d !== device) { try { c.disconnect(); } catch (e) {} return; }
         call = c;
         call.on('accept', function () {
           endsAt = Date.now() + (body.max_seconds || 300) * 1000;
